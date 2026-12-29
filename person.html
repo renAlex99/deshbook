@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Dashboard</title>
+  <style>
+    :root {
+      --bg: #26357c;
+      --card: #0f4d98;
+      --border: #000103;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+    }
+
+    .greeting h1 { font-size: 1.5rem; }
+    .greeting p { color: var(--muted); font-size: 0.9rem; margin-top: 0.15rem; }
+
+    .clock {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .clock-time { font-size: 1.65rem; font-weight: 700; color: var(--accent); }
+    .clock-date { font-size: 0.85rem; color: var(--muted); }
+
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .card.full { grid-column: 1 / -1; }
+
+    .card h2 {
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.9rem;
+    }
+
+    /* Daily Focus */
+    .focus-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .focus-row input[type="text"] {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.05rem;
+      padding: 0.4rem 0;
+      outline: none;
+    }
+    .focus-row input[type="text"]:focus { border-bottom-color: var(--accent); }
+    .focus-row input[type="text"].done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Bookmarks */
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .link-chip {
+      display: inline-block;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .link-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Quick Notes */
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus { border-color: var(--accent); }
+
+    .note-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      text-align: right;
+    }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      header { flex-direction: column; align-items: flex-start; }
+      .clock { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="greeting">
+        <h1 id="greetingText">Hello, Khant Moe Khaing</h1>
+        <p>Mandalay, Myanmar</p>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <div class="clock">
+          <div class="clock-time" id="clockTime">--:--</div>
+          <div class="clock-date" id="clockDate">—</div>
+        </div>
+        <button type="button" class="icon-btn" id="themeBtn">☀ Light</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Daily Focus -->
+      <section class="card full">
+        <h2>Today's Main Focus</h2>
+        <div class="focus-row">
+          <input type="checkbox" id="focusCheck" aria-label="Mark focus done" />
+          <input type="text" id="focusInput" placeholder="Write your #1 goal for today..." />
+        </div>
+      </section>
+
+      <!-- Quick Bookmarks -->
+      <section class="card">
+        <h2>Quick Links</h2>
+        <div class="links">
+          <a class="link-chip" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+          <a class="link-chip" href="https://developer.mozilla.org" target="_blank" rel="noopener">MDN Docs</a>
+          <a class="link-chip" href="https://www.php.net/docs.php" target="_blank" rel="noopener">PHP Docs</a>
+          <a class="link-chip" href="https://react.dev" target="_blank" rel="noopener">React Docs</a>
+          <a class="link-chip" href="https://figma.com" target="_blank" rel="noopener">Figma</a>
+        </div>
+      </section>
+
+      <!-- Scratchpad -->
+      <section class="card">
+        <h2>Quick Notes</h2>
+        <textarea id="notesInput" placeholder="Jot down ideas, commands, or study notes..."></textarea>
+        <div class="note-status" id="noteStatus">Auto-saved locally</div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    // 1. Live Clock & Greeting (Mandalay / Asia/Yangon)
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', {
+        timeZone: 'Asia/Yangon',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      });
+      const dateStr = now.toLocaleDateString('en-US', {
+        timeZone: 'Asia/Yangon',
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric'
+      });
+      const hour = Number(now.toLocaleTimeString('en-US', {
+        timeZone: 'Asia/Yangon',
+        hour: '2-digit',
+        hour12: false
+      }));
+
+      let greet = 'Good evening';
+      if (hour < 12) greet = 'Good morning';
+      else if (hour < 18) greet = 'Good afternoon';
+
+      $('greetingText').textContent = `${greet}, Khant Moe Khaing`;
+      $('clockTime').textContent = timeStr;
+      $('clockDate').textContent = dateStr;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 2. Theme Toggle
+    const themeBtn = $('themeBtn');
+    function applyTheme(mode) {
+      document.body.classList.toggle('light', mode === 'light');
+      themeBtn.textContent = mode === 'light' ? '☾ Dark' : '☀ Light';
+    }
+    let savedTheme = localStorage.getItem('dash_theme') || 'dark';
+    applyTheme(savedTheme);
+    themeBtn.addEventListener('click', () => {
+      savedTheme = savedTheme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('dash_theme', savedTheme);
+      applyTheme(savedTheme);
+    });
+
+    // 3. Daily Focus (saved in localStorage)
+    const focusInput = $('focusInput');
+    const focusCheck = $('focusCheck');
+    focusInput.value = localStorage.getItem('dash_focus') || '';
+    focusCheck.checked = localStorage.getItem('dash_focus_done') === 'true';
+    focusInput.classList.toggle('done', focusCheck.checked);
+
+    focusInput.addEventListener('input', () => {
+      localStorage.setItem('dash_focus', focusInput.value);
+    });
+    focusCheck.addEventListener('change', () => {
+      localStorage.setItem('dash_focus_done', focusCheck.checked);
+      focusInput.classList.toggle('done', focusCheck.checked);
+    });
+
+    // 4. Auto-saving Notes
+    const notesInput = $('notesInput');
+    const noteStatus = $('noteStatus');
+    notesInput.value = localStorage.getItem('dash_notes') || '';
+
+    notesInput.addEventListener('input', () => {
+      localStorage.setItem('dash_notes', notesInput.value);
+      noteStatus.textContent = 'Saved ✓';
+      setTimeout(() => (noteStatus.textContent = 'Auto-saved locally'), 1200);
+    });
+  </script>
+</body>
+</html>
